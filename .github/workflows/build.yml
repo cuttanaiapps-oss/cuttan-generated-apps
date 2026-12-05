@@ -2,6 +2,11 @@ name: Build generated Android project
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/build.yml
 
 permissions:
   contents: read
@@ -35,7 +40,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          required=(settings.gradle.kts app/build.gradle.kts gradlew gradle/wrapper/gradle-wrapper.jar)
+          required=(settings.gradle.kts app/build.gradle.kts gradlew gradle/wrapper/gradle-wrapper.jar gradle/wrapper/gradle-wrapper.properties)
           missing=()
           for file in "${required[@]}"; do
             if [[ ! -s "$file" ]]; then missing+=("$file"); fi
